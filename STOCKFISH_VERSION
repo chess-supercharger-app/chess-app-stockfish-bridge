@@ -1,0 +1,19 @@
+# Pinned Stockfish WASM build used by this release of the bridge.
+#
+# This file is the authoritative source of truth for which upstream Stockfish
+# binary is shipped alongside this bridge. Update this file, then rerun
+# scripts/fetch-engine.sh and re-tag this repository, any time the bundled
+# engine is changed.
+
+# Upstream WASM build:
+# https://github.com/nmrugg/stockfish.js
+UPSTREAM_REPO=nmrugg/stockfish.js
+UPSTREAM_TAG=v18.0.0
+
+# Exact files this bridge expects to bundle.
+ENGINE_JS=stockfish-18-lite-single.js
+ENGINE_WASM=stockfish-18-lite-single.wasm
+
+# Stockfish engine version (from upstream tag metadata).
+# Stockfish.js v18.0.0 bundles Stockfish 18.
+STOCKFISH_VERSION=18
