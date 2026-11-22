@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Git pre-push hook: refuse pushes whose outgoing commits contain secrets.
+#
+# CI (.github/workflows/secret-scan.yml) only reports a leak after it has
+# reached GitHub; this hook stops it before it leaves the machine.
+#
+# Install: cp scripts/pre-push-gitleaks .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+# Bypass (only for a verified false positive): git push --no-verify
+
+set -euo pipefail
+
+remote_name="$1"
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "pre-push: gitleaks not installed (brew install gitleaks); refusing to push unscanned." >&2
+    exit 1
+fi
+
+zero=$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    [ -n "${local_sha:-}" ] && [ "$local_sha" != "$zero" ] || continue
+    if [ "$remote_sha" != "$zero" ] && git cat-file -e "${remote_sha}^{commit}" 2>/dev/null; then
+        range="$remote_sha..$local_sha"
+    else
+        range="$local_sha --not --remotes=$remote_name"
+    fi
+    if ! gitleaks git --redact --no-banner --log-opts="$range" .; then
+        echo "" >&2
+        echo "  PUSH BLOCKED: gitleaks found a secret in commits for $local_ref." >&2
+        echo "  Remove it from history (and rotate it if real), then push again." >&2
+        exit 1
+    fi
+done
+
+exit 0
