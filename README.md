@@ -33,7 +33,7 @@ The corresponding source is the combination of:
 ### Reproducing the shipped `assets/engine/` byte-for-byte
 
 ```bash
-git clone https://github.com/ChessSuperchargerLLC/chess-app-stockfish-bridge
+git clone https://github.com/chess-supercharger-app/chess-app-stockfish-bridge
 cd chess-app-stockfish-bridge
 git checkout <tag matching app version>
 ./scripts/fetch-engine.sh
@@ -111,7 +111,7 @@ Tags on this repository mirror Chess Supercharger app release versions. When
 the host app ships version `X.Y.Z` with a particular engine bundle, this
 repository is tagged so the exact bridge source and the exact pinned
 Stockfish version can be retrieved. See the
-[tags page](https://github.com/ChessSuperchargerLLC/chess-app-stockfish-bridge/tags)
+[tags page](https://github.com/chess-supercharger-app/chess-app-stockfish-bridge/tags)
 for the mapping.
 
 ## License
